@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>京彩行｜故宫穿门滚动动效 · 精修原型</title>
+<style>
+:root{--red:#9d2e24;--gold:#d6a34e;--paper:#f1e9da;--navy:#173552}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--navy);font-family:"Noto Serif SC","Songti SC",STSong,serif;overflow-x:hidden}button{font-family:inherit}
+.story{position:relative;height:430vh}.sticky{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate;background:#e9d9be;perspective:1400px}
+.world{position:absolute;left:50%;top:50%;height:941px;width:1672px;transform:translate(-50%,-50%);transform-origin:50% 56%;will-change:transform;}
+.layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}.layer img,.layer>svg{width:100%;height:100%;display:block}
+.sky{z-index:0}.cloud-far{z-index:1;will-change:transform}.palace{z-index:2;will-change:transform}.ribbon{z-index:3}.cloud-mid{z-index:4;will-change:transform}
+.gate-frame{z-index:7;will-change:opacity;pointer-events:none}.gate-plane{position:absolute;inset:0;perspective:1450px;z-index:6;transform-style:preserve-3d;pointer-events:none}
+.door{position:absolute;top:20.4%;height:73.96%;width:20.335%;transform-style:preserve-3d;will-change:transform,opacity}.door.left{left:29.665%;transform-origin:0 50%}.door.right{left:50%;transform-origin:100% 50%}
+.door-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:inset 0 0 22px #4c171780,0 2px 2px #23131133}.door-face img{width:100%;height:100%;object-fit:fill;display:block}.door-face.front{transform:translateZ(5px)}.door-face.back{transform:rotateY(180deg) translateZ(5px)}
+.door-face.back::after{content:"";position:absolute;inset:0;border:14px solid #723128;border-bottom-width:24px;box-shadow:inset 0 0 0 3px #d6a34e80}.door-face.back::before{content:"";position:absolute;left:7%;right:7%;top:28%;height:17px;background:#6d1b18;border-top:3px solid #bf8043;box-shadow:0 300px 0 #67251d}
+.door::before{content:"";position:absolute;top:0;bottom:0;width:11px;right:-5px;background:linear-gradient(90deg,#461a15,#d09952,#7d261c);transform:rotateY(90deg);transform-origin:left;}
+.cloud-near{z-index:8;will-change:transform;mix-blend-mode:screen}.edgefade{z-index:9;background:linear-gradient(90deg,#751d131f 0%,transparent 9%,transparent 91%,#751d131f 100%)}
+.nav{position:absolute;left:0;right:0;top:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:clamp(17px,3vw,36px) clamp(20px,6vw,90px);gap:15px;pointer-events:none}.logo{font-size:clamp(22px,2.1vw,31px);font-weight:900;color:#8f241b;letter-spacing:.1em;text-shadow:0 1px 2px #f9e9d5}.menu{display:flex;gap:32px;font-family:system-ui,sans-serif;font-size:14px;color:#642b24}.menu span{padding:4px 0}.menu .selected{border-bottom:2px solid #9d2e24}
+.hero-title{position:absolute;z-index:13;top:14%;width:100%;text-align:center;pointer-events:none;color:#84251b;text-shadow:0 1px 0 #f7e2c9,0 2px 14px #f9e5cd}.hero-title h1{font-weight:900;letter-spacing:.1em;font-size:clamp(35px,5vw,75px);margin:0 0 14px}.hero-title p{font-size:clamp(13px,1.15vw,20px);letter-spacing:.3em;margin:0}.scroll-indicator{position:absolute;z-index:15;bottom:5%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;color:#542017;font:12px system-ui,sans-serif;letter-spacing:.22em}.scroll-indicator b{display:block;margin-top:10px;font-size:23px;font-weight:300;animation:bob 1.8s infinite}@keyframes bob{50%{transform:translateY(7px)}}
+.transition-card{position:absolute;inset:0;z-index:12;background:linear-gradient(180deg,#f2e9dabb,#f1e9da 67%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;opacity:0;pointer-events:none;text-align:center;padding:25px}.transition-card .sub{color:#aa3525;letter-spacing:.3em;font-size:13px}.transition-card h2{font-size:clamp(38px,5vw,80px);color:#91291e;letter-spacing:.13em;margin:0}.transition-card p{font-size:clamp(14px,1.35vw,20px);letter-spacing:.08em;margin:0}.transition-card .pill{margin-top:20px;background:#97291f;border:2px solid #d6a34e;color:#ffeed3;border-radius:40px;padding:15px 30px;font-size:16px;letter-spacing:.13em}
+.bottom-content{min-height:100vh;background:#f1e9da;padding:clamp(55px,8vw,130px) 7vw;display:grid;grid-template-columns:1.1fr .9fr;gap:9%;align-items:center}.bottom-content h2{font-size:clamp(32px,4vw,62px);color:#8c2a20;margin:0 0 24px;letter-spacing:.1em}.bottom-content p{font-size:17px;line-height:2;max-width:600px}.bottom-content .demo-form{border:1px solid #c8a982;background:#fcf8f0;box-shadow:0 16px 45px #5a2c1430;border-radius:8px;padding:35px}.demo-form .label{margin:13px 0;color:#642b24;font-weight:bold}.choices{display:flex;gap:10px;flex-wrap:wrap}.choice{border:1px solid #cca97f;color:#673d2b;padding:9px 13px;border-radius:30px;font:14px system-ui}.choice.active{background:#a52d26;border-color:#a52d26;color:#fff}.demo-form .action{margin-top:30px;text-align:center;background:#94291e;color:#fff;padding:17px;border-radius:6px;font-weight:bold;letter-spacing:.12em}
+.hud{position:fixed;z-index:40;bottom:17px;right:18px;font:11px/1.35 ui-monospace,monospace;color:#fff;background:#142a37dd;padding:10px 14px;border-radius:7px;pointer-events:none}.hud strong{color:#e8bd73}
+@media(max-width:700px){.menu{display:none}.hero-title{top:17%}.hero-title h1{letter-spacing:.05em}.hero-title p{letter-spacing:.12em}.bottom-content{grid-template-columns:1fr}.transition-card .pill{font-size:14px}.hud{font-size:10px;right:9px;bottom:9px}.nav{padding:22px}}
+@media(prefers-reduced-motion:reduce){.scroll-indicator b{animation:none}}
+</style></head>
+<body>
+<section class="story" id="story">
+  <div class="sticky" id="sticky">
+    <div class="world" id="world">
+      <div class="layer sky"><img src="assets/scene-base-no-architecture.jpg" alt="" /></div>
+      <div class="layer cloud-far" id="cloudFar"><img src="assets/cloud-far.svg" alt="" /></div>
+      <div class="layer palace" id="palace"><img src="assets/palace-isolated.png" alt="" /></div>
+      <div class="layer ribbon" id="ribbon"><img src="assets/gold-ribbon.svg" alt="" /></div>
+      <div class="layer cloud-mid" id="cloudMid"><img src="assets/cloud-mid.svg" alt="" /></div>
+      <div class="gate-plane" id="gatePlane">
+        <div class="door left" id="doorLeft">
+          <div class="door-face front"><img src="assets/door-left-front.png" alt="" /></div>
+          <div class="door-face back"><img src="assets/door-left-back.jpg" alt="" /></div>
+        </div>
+        <div class="door right" id="doorRight">
+          <div class="door-face front"><img src="assets/door-right-front.png" alt="" /></div>
+          <div class="door-face back"><img src="assets/door-right-back.jpg" alt="" /></div>
+        </div>
+      </div>
+      <div class="layer gate-frame" id="gateFrame"><img src="assets/gate-frame.svg" alt="" /></div>
+      <div class="layer cloud-near" id="cloudNear"><img src="assets/cloud-near.svg" alt="" /></div>
+      <div class="layer edgefade"></div>
+    </div>
+    <div class="nav"><div class="logo">京彩行 <small style="font-size:13px;letter-spacing:0">| 旅行智能规划</small></div><div class="menu"><span class="selected">首页</span><span>探索北京</span><span>智能规划</span><span>我的行程</span></div></div>
+    <div class="hero-title" id="heroTitle"><h1>一城千年 · 一程京彩</h1><p>以智能之名，开启你的北京之旅</p></div>
+    <div class="scroll-indicator" id="hint">SCROLL TO EXPLORE<b>⌄⌄</b></div>
+    <div class="transition-card" id="transition"><div class="sub">THE JOURNEY BEGINS</div><h2>京彩之旅，由此开启</h2><p>让每一次到访，都成为有故事的旅程</p><div class="pill">向下探索智能行程规划 ↓</div></div>
+  </div>
+</section>
+<section class="bottom-content" id="next-screen"><div><h2>为你定制北京之旅</h2><p>在历史街巷与现代城市之间，发现属于你的北京。选择游玩天数、兴趣与游览节奏，让智能规划为你编排一份从容而独特的路线。</p></div><div class="demo-form"><div class="label">01 / 游玩天数</div><div class="choices"><span class="choice">1天</span><span class="choice">2天</span><span class="choice active">3天</span><span class="choice">4天</span><span class="choice">5天</span></div><div class="label">02 / 兴趣偏好</div><div class="choices"><span class="choice active">历史人文</span><span class="choice">自然风光</span><span class="choice">美食探店</span></div><div class="label">03 / 游览节奏</div><div class="choices"><span class="choice">轻松</span><span class="choice active">适中</span><span class="choice">紧凑</span></div><div class="action">AI 生成行程　→</div></div></section>
+<div class="hud">开门进度 <strong id="status">0%</strong> · 可向上滚动复位<br>独立素材 · 无外部资源 · GSAP 可接入</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),story=$('story');
+ const world=$('world'),left=$('doorLeft'),right=$('doorRight'),front=$('cloudNear'),mid=$('cloudMid'),far=$('cloudFar'),palace=$('palace'),frame=$('gateFrame'),title=$('heroTitle'),hint=$('hint'),transition=$('transition'),status=$('status');
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));const smooth=t=>t*t*(3-2*t);const map=(p,a,b)=>clamp((p-a)/(b-a));
+ let setValue=0;
+ function size(){let k=Math.max(innerWidth/1672,innerHeight/941);world.style.width=`${1672*k}px`;world.style.height=`${941*k}px`;}
+ function setProgress(p){
+  setValue=clamp(p); const focus=smooth(map(p,.06,.83)); const pass=smooth(map(p,.76,1));
+  const zoom=1+focus*.76+pass*1.35;
+  world.style.transform=`translate(-50%,-50%) scale(${zoom.toFixed(4)})`;
+  const op=smooth(map(p,.15,.78));const angle=op*96;
+  const drift=smooth(map(p,.58,.94));
+  left.style.transform=`translateX(${-drift*85}px) rotateY(${angle.toFixed(3)}deg)`;
+  right.style.transform=`translateX(${drift*85}px) rotateY(${(-angle).toFixed(3)}deg)`;
+  left.style.opacity=right.style.opacity=String(1-smooth(map(p,.88,.99)));
+  frame.style.opacity=String(1-smooth(map(p,.78,.94)));
+  front.style.transform=`translate(${(-p*170).toFixed(1)}px,${(p*36).toFixed(1)}px) scale(${(1+p*.25).toFixed(3)})`;
+  mid.style.transform=`translate(${(p*155).toFixed(1)}px,${(-p*26).toFixed(1)}px)`;
+  far.style.transform=`translate(${(-p*65).toFixed(1)}px,${(p*22).toFixed(1)}px)`;
+  palace.style.transform=`translateY(${(-p*12).toFixed(1)}px)`;
+  title.style.opacity=String(1-smooth(map(p,.02,.22))); title.style.transform=`translateY(${(-p*80).toFixed(1)}px)`;
+  hint.style.opacity=String(1-smooth(map(p,.04,.23)));
+  transition.style.opacity=String(smooth(map(p,.81,.985))); transition.style.transform=`scale(${(.97+.03*pass).toFixed(3)})`;
+  status.textContent=Math.round(p*100)+'%';
+ }
+ function update(){ const range=story.offsetHeight-innerHeight; const p=clamp(-story.getBoundingClientRect().top / Math.max(1,range));setProgress(p);}
+ size(); update();addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{size();update();},{passive:true});
+ window.setDemoProgress=p=>{let range=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+p*range,behavior:'instant'});setProgress(p)};
+})();
+</script></body></html>

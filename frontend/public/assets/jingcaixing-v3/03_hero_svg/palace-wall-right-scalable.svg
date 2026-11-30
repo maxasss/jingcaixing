@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="Scalable Palace wall right">
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9F3026"/><stop offset=".55" stop-color="#AA3028"/><stop offset="1" stop-color="#87231D"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5D688"/><stop offset=".5" stop-color="#C38B32"/><stop offset="1" stop-color="#875421"/></linearGradient>
+ <pattern id="roof" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M-3 12Q21 -4 45 12L45 25Q21 12 -3 25Z" fill="url(#tile)" stroke="#9E5D1C" stroke-width="2"/><path d="M21 11V34" stroke="#F4D483" stroke-width="2"/><path d="M0 25Q21 16 42 25" fill="none" stroke="#5E3B20" stroke-width="4"/></pattern>
+ <pattern id="stone" width="88" height="34" patternUnits="userSpaceOnUse"><rect width="88" height="34" fill="#AFA296"/><path d="M0 0H88M0 34H88M35 0V34" fill="none" stroke="#76695F" stroke-width="1.2"/><path d="M0 17H88" stroke="#D4C9B7" stroke-width=".8" opacity=".48"/></pattern>
+ <filter id="texture" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".15" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".11"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ </defs>
+ <g filter="url(#texture)"><rect y="64" width="900" height="400" fill="url(#red)"/><rect y="456" width="900" height="144" fill="url(#stone)"/></g>
+ <rect y="38" width="900" height="40" fill="url(#roof)"/><rect y="78" width="900" height="18" fill="#172C33"/><path d="M0 83H900 M0 92H900" stroke="#D9A350" stroke-width="3"/>
+ <rect y="96" width="900" height="3" fill="#AF7233"/><rect y="452" width="900" height="6" fill="#D0A35D"/>
+ <path d="M0 596H900" stroke="#E9D9C8" stroke-width="8"/>
+</svg>

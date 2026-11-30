@@ -1,0 +1,28 @@
+{
+  "name": "京彩行 — 中式艺术拼贴 + 科技点云",
+  "colors": {
+    "paper": "#F3EBDF",
+    "paperLight": "#FAF6EE",
+    "vermillion": "#A33127",
+    "vermillionDeep": "#84271F",
+    "navy": "#193B59",
+    "gold": "#CF9D54",
+    "goldLight": "#E4C58C",
+    "ink": "#342A25",
+    "muted": "#716358",
+    "border": "#D9C6A8"
+  },
+  "typography": {
+    "display": "Noto Serif SC, Source Han Serif SC, Songti SC, serif",
+    "ui": "Noto Sans SC, PingFang SC, sans-serif"
+  },
+  "sizing": {
+    "desktop_max_width": 1200,
+    "card_radius": 18,
+    "hero_ratio": "1672 / 941"
+  },
+  "notes": [
+    "网站 UI 内容需要重新写成 HTML，不可直接使用带字设计稿作为背景",
+    "素材为视觉参考和插画资产，不是完整网页组件"
+  ]
+}

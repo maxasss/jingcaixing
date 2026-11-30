@@ -1,0 +1,121 @@
+{
+  "design_canvas": {
+    "width": 1630,
+    "height": 965,
+    "note": "latest calendar mockup as reference only; do NOT set as page background"
+  },
+  "gate_world": {
+    "width": 1672,
+    "height": 941,
+    "left_door": {
+      "x": 496,
+      "y": 192,
+      "w": 340,
+      "h": 696,
+      "hinge": "left"
+    },
+    "right_door": {
+      "x": 836,
+      "y": 192,
+      "w": 340,
+      "h": 696,
+      "hinge": "right"
+    },
+    "camera": {
+      "x": 836,
+      "y": 520
+    }
+  },
+  "hero_elements": [
+    {
+      "id": "scene",
+      "file": "02_hero_raster/palace-scene-unobstructed.webp",
+      "z": 0,
+      "purpose": "full behind-gate replacement background"
+    },
+    {
+      "id": "cloud_far",
+      "file": "03_hero_svg/cloud-far.svg",
+      "z": 1,
+      "purpose": "scalable particle layer"
+    },
+    {
+      "id": "architecture",
+      "file": "02_hero_raster/palace-architecture-alpha.png",
+      "z": 2,
+      "purpose": "transparent building"
+    },
+    {
+      "id": "ribbon",
+      "file": "03_hero_svg/gold-ribbon.svg",
+      "z": 3
+    },
+    {
+      "id": "cloud_mid",
+      "file": "03_hero_svg/cloud-mid.svg",
+      "z": 4
+    },
+    {
+      "id": "palace_wall_left",
+      "file": "03_hero_svg/palace-wall-left-scalable.svg",
+      "z": 5,
+      "purpose": "use while gate closed/approaching"
+    },
+    {
+      "id": "palace_wall_right",
+      "file": "03_hero_svg/palace-wall-right-scalable.svg",
+      "z": 5
+    },
+    {
+      "id": "left_door",
+      "file": "02_hero_raster/door-left-front-alpha.png",
+      "z": 6,
+      "back": "02_hero_raster/door-left-back.jpg",
+      "transformOrigin": "left center"
+    },
+    {
+      "id": "right_door",
+      "file": "02_hero_raster/door-right-front-alpha.png",
+      "z": 6,
+      "back": "02_hero_raster/door-right-back.jpg",
+      "transformOrigin": "right center"
+    },
+    {
+      "id": "gate_frame",
+      "file": "03_hero_svg/gate-frame-detailed-fallback.svg",
+      "z": 7
+    },
+    {
+      "id": "cloud_near",
+      "file": "03_hero_svg/cloud-near.svg",
+      "z": 8
+    }
+  ],
+  "mockup_cropped_decor_only": {
+    "left": "02_hero_raster/palace-wall-left-native.webp",
+    "right": "02_hero_raster/palace-wall-right-native.webp",
+    "gate_roof": "02_hero_raster/gate-roof-ornament-alpha.png",
+    "gate_left_pillar": "02_hero_raster/gate-left-pillar-alpha.png",
+    "gate_right_pillar": "02_hero_raster/gate-right-pillar-alpha.png",
+    "note": "these are derived from the flattened reference; architectural crops may contain backdrop at edges. SVG versions are preferred for dynamic camera"
+  },
+  "colors": {
+    "paper": "#F3EADD",
+    "vermilion": "#A52D26",
+    "navy": "#173A59",
+    "gold": "#D6A34E"
+  },
+  "calendar_ui": {
+    "mode": "date_range",
+    "min_days": 1,
+    "max_days": 7,
+    "day_count": "inclusive calendar days",
+    "not_a_static_asset": true,
+    "legend": [
+      "open",
+      "partial",
+      "closed",
+      "unknown"
+    ]
+  }
+}

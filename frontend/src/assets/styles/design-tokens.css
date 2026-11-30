@@ -1,0 +1,22 @@
+/* 京彩行 · design tokens. UI and content must be built as HTML, not embedded in a mockup image. */
+:root {
+  --jcx-paper: #F3EBDF;
+  --jcx-paper-light: #FAF6EE;
+  --jcx-vermillion: #A33127;
+  --jcx-vermillion-deep: #84271F;
+  --jcx-navy: #193B59;
+  --jcx-gold: #CF9D54;
+  --jcx-gold-light: #E4C58C;
+  --jcx-ink: #342A25;
+  --jcx-muted: #716358;
+  --jcx-hairline: #D9C6A8;
+  --jcx-shadow: 0 12px 32px rgba(75, 41, 23, .075);
+  --jcx-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --jcx-sans: "Noto Sans SC", "PingFang SC", "Microsoft Yahei", sans-serif;
+  --jcx-radius-card: 18px;
+  --jcx-content-width: 1200px;
+}
+/* Suggested usage:
+body { background:var(--jcx-paper); color:var(--jcx-ink); font-family:var(--jcx-sans); }
+h1,h2,.headline { font-family:var(--jcx-serif); }
+*/

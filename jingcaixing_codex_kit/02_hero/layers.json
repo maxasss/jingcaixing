@@ -1,0 +1,94 @@
+{
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "unit": "px"
+  },
+  "coordinate_system": "All layer positions refer to the 1672x941 original illustration, NOT the 1199x1312 website mockup.",
+  "layers": [
+    {
+      "file": "layers/door-left.png",
+      "source_file": "03_door_left.png",
+      "left": 315,
+      "top": 152,
+      "width": 250,
+      "height": 714,
+      "left_percent": 18.8397,
+      "top_percent": 16.153,
+      "width_percent": 14.9522,
+      "height_percent": 75.8767,
+      "native_resolution": true,
+      "description": "朱红左门：真实图像像素提取，门钉和纹理保留；有点云覆盖残留"
+    },
+    {
+      "file": "layers/door-right.png",
+      "source_file": "04_door_right.png",
+      "left": 1113,
+      "top": 149,
+      "width": 278,
+      "height": 751,
+      "left_percent": 66.567,
+      "top_percent": 15.8342,
+      "width_percent": 16.6268,
+      "height_percent": 79.8087,
+      "native_resolution": true,
+      "description": "朱红右门：真实图像像素提取，门钉和纹理保留；有点云覆盖残留"
+    },
+    {
+      "file": "layers/palace-architecture.png",
+      "source_file": "02_palace_architecture.png",
+      "left": 555,
+      "top": 430,
+      "width": 567,
+      "height": 342,
+      "left_percent": 33.1938,
+      "top_percent": 45.6961,
+      "width_percent": 33.9115,
+      "height_percent": 36.3443,
+      "native_resolution": true,
+      "description": "故宫建筑：只有原图可见部分，遮挡区域不存在"
+    },
+    {
+      "file": "layers/gold-sun.png",
+      "source_file": "05_gold_sun.png",
+      "left": 634,
+      "top": 325,
+      "width": 244,
+      "height": 238,
+      "left_percent": 37.9187,
+      "top_percent": 34.5377,
+      "width_percent": 14.5933,
+      "height_percent": 25.2922,
+      "native_resolution": true,
+      "description": "金色圆日：从原图提取，细节非可编辑矢量"
+    },
+    {
+      "file": "layers/cloud-dots-extracted.png",
+      "source_file": "06_cloud_particles_extracted.png",
+      "left": 0,
+      "top": 306,
+      "width": 1672,
+      "height": 609,
+      "left_percent": 0.0,
+      "top_percent": 32.5186,
+      "width_percent": 100.0,
+      "height_percent": 64.7184,
+      "native_resolution": true,
+      "description": "原图点云提取：包含残留噪点，仅用于补充质感"
+    },
+    {
+      "file": "layers/gold-ribbon-extracted.png",
+      "source_file": "07_gold_ribbon.png",
+      "left": 849,
+      "top": 158,
+      "width": 178,
+      "height": 256,
+      "left_percent": 50.7775,
+      "top_percent": 16.7906,
+      "width_percent": 10.6459,
+      "height_percent": 27.2051,
+      "native_resolution": true,
+      "description": "金色飘带原图提取：局部纹理"
+    }
+  ]
+}

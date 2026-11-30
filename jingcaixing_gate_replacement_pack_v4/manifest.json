@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "file": "assets/hero-gate-frame.png",
+      "role": "中央门框，透明背景"
+    },
+    {
+      "file": "assets/hero-wall-left.png",
+      "role": "左宫墙，内侧立柱在右边"
+    },
+    {
+      "file": "assets/hero-wall-right.png",
+      "role": "右宫墙，内侧立柱在左边"
+    },
+    {
+      "file": "assets/hero-door-double-closed.png",
+      "role": "完整闭合双门原图"
+    },
+    {
+      "file": "assets/hero-door-left-half.png",
+      "role": "左门扇，已独立拆分，透明背景"
+    },
+    {
+      "file": "assets/hero-door-right-half.png",
+      "role": "右门扇，已独立拆分，透明背景"
+    },
+    {
+      "file": "assets/preview-assembled.png",
+      "role": "组合预览，仅供核对比例"
+    }
+  ]
+}

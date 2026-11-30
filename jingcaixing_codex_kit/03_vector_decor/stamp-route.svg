@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 230" fill="none" aria-label="虚线旅行线路插画">
+<rect x="1" y="1" width="488" height="228" rx="20" stroke="#CFB792" stroke-dasharray="4 8"/>
+<path d="M60 184Q139 60 222 152T430 72" stroke="#AB3A2C" stroke-width="3" stroke-dasharray="4 11"/>
+<g fill="#AB3A2C" stroke="#FCF4E7" stroke-width="4">
+<path d="M65 123c-17 0-30 13-30 30 0 22 30 51 30 51s30-29 30-51c0-17-13-30-30-30Z"/>
+<path d="M231 102c-17 0-30 13-30 30 0 22 30 51 30 51s30-29 30-51c0-17-13-30-30-30Z"/>
+<path d="M421 29c-17 0-30 13-30 30 0 22 30 51 30 51s30-29 30-51c0-17-13-30-30-30Z"/>
+</g><g fill="#FFF3DF"><circle cx="65" cy="151" r="10"/><circle cx="231" cy="130" r="10"/><circle cx="421" cy="57" r="10"/></g>
+<g stroke="#CAB590" stroke-width="2" opacity=".55"><path d="M18 212H466"/><path d="M130 212v-45l24-14 24 14v45M142 167v-27M166 167v-27"/><path d="M286 212v-75l43-22 43 22v75"/><path d="M275 142h108"/></g></svg>

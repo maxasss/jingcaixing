@@ -1,0 +1,28 @@
+/* 京彩行 v3 | fully editable HTML UI theme. Do not embed the design reference as a background. */
+:root {
+ --jcx-paper:#F3EADD; --jcx-paper-highlight:#FCF7EE; --jcx-navy:#173A59;
+ --jcx-vermilion:#A52D26; --jcx-vermilion-deep:#7D1F19;
+ --jcx-gold:#D6A34E; --jcx-gold-hi:#F8E4AC; --jcx-gold-dark:#946126;
+ --jcx-ink:#35251E; --jcx-muted:#71655A; --jcx-outline:#DCC9AA;
+ --jcx-success:#24834B; --jcx-warning:#B96812; --jcx-closed:#737373;
+ --jcx-radius:18px; --jcx-shadow:0 14px 40px rgba(69,37,17,.12);
+ --jcx-serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+ --jcx-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+.jcx-hero-title {
+ font-family:var(--jcx-serif); font-weight:900; font-size:clamp(2.8rem,5.2vw,6.1rem);
+ line-height:1.24; letter-spacing:.08em; color:#F2C979;
+ background:linear-gradient(180deg,#FFF3C3 0%,#EBC477 35%,#C28A35 64%,#F4D994 78%,#B57B2D 100%);
+ -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 3px 0 #7C3323) drop-shadow(0 6px 6px rgba(19,19,19,.5));
+ text-align:center; white-space:nowrap;
+}
+.jcx-panel {background:rgba(253,246,235,.94);color:var(--jcx-ink);border:1px solid var(--jcx-outline);border-radius:var(--jcx-radius);box-shadow:var(--jcx-shadow)}
+.jcx-date-range {accent-color:var(--jcx-vermilion)}
+.jcx-day-open::after {background:var(--jcx-success)}
+.jcx-day-partial::after {background:var(--jcx-warning)}
+.jcx-day-closed::after {background:var(--jcx-closed)}
+.jcx-day-unknown::after {background:transparent;outline:1px dashed var(--jcx-closed)}
+.jcx-calendar-legend {display:flex;gap:14px;flex-wrap:wrap;font:12px var(--jcx-sans)}
+@media(max-width:700px){.jcx-hero-title{white-space:normal;font-size:clamp(2.5rem,11vw,4.25rem);letter-spacing:.015em}}
+@media(prefers-reduced-motion:reduce){.jcx-no-motion{transition:none!important;animation:none!important}}

@@ -1,0 +1,35 @@
+{
+  "width": 1672,
+  "height": 941,
+  "camera_center": {
+    "x": 836,
+    "y": 520
+  },
+  "doors": {
+    "left": {
+      "left": 496,
+      "top": 192,
+      "width": 340,
+      "height": 696,
+      "hinge": "left"
+    },
+    "right": {
+      "left": 836,
+      "top": 192,
+      "width": 340,
+      "height": 696,
+      "hinge": "right"
+    }
+  },
+  "layers": [
+    "scene-base-no-architecture.jpg",
+    "gold-ribbon.svg",
+    "palace-isolated.png",
+    "gate-frame.svg",
+    "door-left-front.png",
+    "door-right-front.png",
+    "cloud-far.svg",
+    "cloud-mid.svg",
+    "cloud-near.svg"
+  ]
+}

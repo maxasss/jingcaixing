@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 100" width="480" height="100" role="img" aria-label="Red gilded button frame">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F9DD95"/><stop offset=".4" stop-color="#D5A24E"/><stop offset="1" stop-color="#A46E2A"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B93D2D"/><stop offset="1" stop-color="#872219"/></linearGradient></defs><path d="M32 4H448L476 22V80L448 97H32L4 79V22Z" fill="url(#red)" stroke="url(#gold)" stroke-width="6"/><path d="M37 13H442L463 28V74L442 89H37L16 74V28Z" fill="none" stroke="#F2C675" stroke-width="2"/>
+</svg>

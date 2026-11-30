@@ -6,6 +6,7 @@ Category = Literal["历史人文", "自然风光", "美食探店"]
 class AttractionOut(BaseModel):
     attraction_id: int; name: str; category: str; description: str; duration: int
     opening_hours: str; latitude: float; longitude: float; image_path: str | None
+    recommended_spots: str | None = None
     model_config = {"from_attributes": True}
 
 class AttractionWrite(BaseModel):

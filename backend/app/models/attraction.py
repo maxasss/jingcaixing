@@ -13,3 +13,4 @@ class Attraction(Base):
     latitude: Mapped[float] = mapped_column(DECIMAL(10, 7), nullable=False)
     longitude: Mapped[float] = mapped_column(DECIMAL(10, 7), nullable=False)
     image_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    recommended_spots: Mapped[str | None] = mapped_column(String(255), nullable=True)

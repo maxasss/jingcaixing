@@ -75,4 +75,4 @@ class QwenAIService:
                 raise ValueError("invalid attraction id")
             seen.update(ids)
             result.append(DayPlan(day=expected_day, attractions=[PlanItem(attraction_id=item, order=index + 1) for index, item in enumerate(ids)]))
-        return Itinerary(days=request.days, interests=request.interests, pace=request.pace, daily_plans=result)
+        return Itinerary(days=request.days, interests=request.interests, pace=request.pace, daily_plans=result, start_date=request.start_date, end_date=request.end_date)
